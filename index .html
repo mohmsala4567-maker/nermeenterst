@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Nermeenterst</title>
+
+<style>
+body{
+font-family:Arial;
+direction:rtl;
+margin:0;
+background:#fafafa;
+}
+
+#siteName{
+background:#fff;
+color:#ff4da6;
+text-align:center;
+font-size:30px;
+padding:15px;
+font-weight:bold;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+#settingsBar{
+background:#ff4da6;
+color:#fff;
+padding:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+button{
+padding:8px 12px;
+border:none;
+cursor:pointer;
+margin:3px;
+border-radius:6px;
+}
+
+#adminPanel{
+display:none;
+background:#fff;
+padding:15px;
+margin:10px;
+border-radius:10px;
+box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+
+#products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.product{
+background:#fff;
+padding:10px;
+margin:10px;
+border-radius:10px;
+width:220px;
+box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+
+.product img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="siteName">Nermeenterst 🐰🤍</div>
+
+<div id="settingsBar">
+<div>
+<button onclick="toggleCart()">🛒 السلة</button>
+<a href="https://wa.me/201031553549">
+<button>واتساب</button>
+</a>
+</div>
+<button onclick="showAdmin()">⚙️</button>
+</div>
+
+<div id="adminPanel">
+<h3>اضافة منتج</h3>
+<input type="text" id="name" placeholder="اسم المنتج"><br><br>
+<input type="number" id="price" placeholder="سعر المنتج"><br><br>
+<input type="file" id="image"><br><br>
+<button onclick="addProduct()">اضافة المنتج</button>
+</div>
+
+<div id="products"></div>
+
+<script>
+let products=[];
+
+function showAdmin(){
+let pass=prompt("ادخل كلمة سر الادمن");
+if(pass==="1210"){
+document.getElementById("adminPanel").style.display="block";
+}else{
+alert("كلمة السر غلط");
+}
+}
+
+function addProduct(){
+let name=document.getElementById("name").value;
+let price=document.getElementById("price").value;
+let file=document.getElementById("image").files[0];
+
+if(!file)return alert("اختار صورة");
+
+let reader=new FileReader();
+
+reader.onload=function(e){
+let product={
+name:name,
+price:price,
+img:e.target.result
+};
+
+products.push(product);
+renderProducts();
+};
+
+reader.readAsDataURL(file);
+}
+
+function deleteProduct(index){
+products.splice(index,1);
+renderProducts();
+}
+
+function renderProducts(){
+let container=document.getElementById("products");
+container.innerHTML="";
+
+products.forEach((p,i)=>{
+container.innerHTML+=`
+<div class="product">
+<img src="${p.img}">
+<h4>${p.name}</h4>
+<p>${p.price} جنيه</p>
+<button onclick="deleteProduct(${i})">مسح</button>
+</div>
+`;
+});
+}
+
+function toggleCart(){
+alert("السلة فاضية حالياً");
+}
+</script>
+
+</body>
+</html>
